@@ -1,0 +1,695 @@
+{
+  "as_of": "2026-12-07T15:22:31Z",
+  "criteria": {
+    "conflict_rate_max": 0.01,
+    "custom_disagreement_max": 0.85,
+    "custom_disagreement_min": 0.15,
+    "decision_days": 60,
+    "family_alpha": 0.05,
+    "invalid_rate_max": 0.01,
+    "match_rate_min": 0.95,
+    "min_custom_dates": 30,
+    "min_decisions": 30,
+    "min_return_pairs": 30,
+    "off_grid_rate_max": 0.01,
+    "protocol_version": 1,
+    "return_correlation_min": 0.8,
+    "sign_agreement_min": 0.7,
+    "sign_p_max": 0.016666666666666666,
+    "sign_tests": 3,
+    "warmup_days": 30
+  },
+  "customization": {
+    "disagreement_rate": 0.5932203389830508,
+    "disagreements": 35,
+    "n": 59,
+    "pairs": {
+      "cfd_vs_long_hold": {
+        "disagreement_rate": 0.7166666666666667,
+        "disagreements": 43,
+        "n": 60
+      },
+      "day_trade_vs_cfd": {
+        "disagreement_rate": 0.5,
+        "disagreements": 42,
+        "n": 84
+      },
+      "day_trade_vs_long_hold": {
+        "disagreement_rate": 0.5932203389830508,
+        "disagreements": 35,
+        "n": 59
+      }
+    },
+    "per_source": {
+      "binance": {
+        "day_trade_vs_long_hold": {
+          "disagreement_rate": 0.5833333333333334,
+          "disagreements": 35,
+          "n": 60
+        }
+      },
+      "coinbase": {
+        "day_trade_vs_long_hold": {
+          "disagreement_rate": 0.6,
+          "disagreements": 36,
+          "n": 60
+        }
+      }
+    },
+    "primary_pair": "day_trade_vs_long_hold",
+    "rule": "Consensus action at the last closed bar of each UTC date."
+  },
+  "disclaimer": "Placeholder momentum reading for experiment MP-001. Not a forecast and not investment advice.",
+  "experiment_id": "MP-001",
+  "hypothesis": "Two free public Bitcoin candle feeds, Binance BTC-USDT and Coinbase BTC-USD, can be placed on one bar clock. Their one-bar returns move together. One momentum rule then gives the same sign on both feeds more often than chance, for a day-trade profile, a CFD-style profile, and a long-hold profile. Changing only that profile changes the end-of-day action between day-trade and long-hold on some days, and not on almost every day.",
+  "instrument": "BTC-USD",
+  "mode": "replay",
+  "profiles": {
+    "cfd": {
+      "action_agreement": 1.0,
+      "action_agreements": 340,
+      "action_counts": {
+        "binance": {
+          "flat": 128,
+          "long": 48,
+          "short": 164
+        },
+        "coinbase": {
+          "flat": 128,
+          "long": 48,
+          "short": 164
+        }
+      },
+      "allow_short": true,
+      "binance_quality": {
+        "conflict_rate": 0.0,
+        "conflicts": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "n_closed": 999,
+        "off_grid": 0,
+        "off_grid_rate": 0.0,
+        "rows": 1000,
+        "unclosed": 1
+      },
+      "coinbase_quality": {
+        "conflict_rate": 0.0,
+        "conflicts": 0,
+        "duplicates": 2,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "n_closed": 578,
+        "off_grid": 0,
+        "off_grid_rate": 0.0,
+        "rows": 581,
+        "unclosed": 1
+      },
+      "description": "CFD-style horizon: 5-day momentum, long or short. Not a CFD contract.",
+      "eod_hour": 18,
+      "interval": "6h",
+      "latest": {
+        "action_binance": "short",
+        "action_coinbase": "short",
+        "consensus": "short",
+        "momentum_binance": -0.20702215238586452,
+        "momentum_coinbase": -0.2066445368909099,
+        "open_time": "2026-12-07T06:00:00Z"
+      },
+      "lookback_bars": 20,
+      "match_rate": 1.0,
+      "n_aligned": 360,
+      "n_bars_binance": 360,
+      "n_bars_coinbase": 360,
+      "n_decisions": 340,
+      "n_expected_buckets": 360,
+      "n_outside_threshold": 212,
+      "n_return_pairs": 359,
+      "profile": "cfd",
+      "return_correlation": 0.9890658233546382,
+      "sign_agreement": 1.0,
+      "sign_agreement_ci95": [
+        0.9888274135532176,
+        1.0
+      ],
+      "sign_agreement_outside_threshold": 1.0,
+      "sign_agreements": 340,
+      "sign_p_value": 4.464794497196476e-103,
+      "threshold": 0.02,
+      "window_end": "2026-12-07T06:00:00Z",
+      "window_start": "2026-09-08T12:00:00Z"
+    },
+    "day_trade": {
+      "action_agreement": 0.9934456928838952,
+      "action_agreements": 2122,
+      "action_counts": {
+        "binance": {
+          "flat": 994,
+          "long": 435,
+          "short": 707
+        },
+        "coinbase": {
+          "flat": 990,
+          "long": 437,
+          "short": 709
+        }
+      },
+      "allow_short": true,
+      "binance_quality": {
+        "conflict_rate": 0.0,
+        "conflicts": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "n_closed": 2999,
+        "off_grid": 0,
+        "off_grid_rate": 0.0,
+        "rows": 3000,
+        "unclosed": 1
+      },
+      "coinbase_quality": {
+        "conflict_rate": 0.0,
+        "conflicts": 0,
+        "duplicates": 14,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "n_closed": 2312,
+        "off_grid": 0,
+        "off_grid_rate": 0.0,
+        "rows": 2327,
+        "unclosed": 1
+      },
+      "description": "Day trading: 24-hour momentum, long or short.",
+      "eod_hour": 23,
+      "interval": "1h",
+      "latest": {
+        "action_binance": "long",
+        "action_coinbase": "long",
+        "consensus": "long",
+        "momentum_binance": 0.011687992313243578,
+        "momentum_coinbase": 0.011999406329812556,
+        "open_time": "2026-12-07T14:00:00Z"
+      },
+      "lookback_bars": 24,
+      "match_rate": 1.0,
+      "n_aligned": 2160,
+      "n_bars_binance": 2160,
+      "n_bars_coinbase": 2160,
+      "n_decisions": 2136,
+      "n_expected_buckets": 2160,
+      "n_outside_threshold": 1151,
+      "n_return_pairs": 2159,
+      "profile": "day_trade",
+      "return_correlation": 0.9997316703247179,
+      "sign_agreement": 0.9939138576779026,
+      "sign_agreement_ci95": [
+        0.9896145174267842,
+        0.9964397774331718
+      ],
+      "sign_agreement_outside_threshold": 1.0,
+      "sign_agreements": 2123,
+      "sign_p_value": 0.0,
+      "threshold": 0.01,
+      "window_end": "2026-12-07T14:00:00Z",
+      "window_start": "2026-09-08T15:00:00Z"
+    },
+    "long_hold": {
+      "action_agreement": 1.0,
+      "action_agreements": 60,
+      "action_counts": {
+        "binance": {
+          "flat": 52,
+          "long": 8,
+          "short": 0
+        },
+        "coinbase": {
+          "flat": 52,
+          "long": 8,
+          "short": 0
+        }
+      },
+      "allow_short": false,
+      "binance_quality": {
+        "conflict_rate": 0.0,
+        "conflicts": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "n_closed": 999,
+        "off_grid": 0,
+        "off_grid_rate": 0.0,
+        "rows": 1000,
+        "unclosed": 1
+      },
+      "coinbase_quality": {
+        "conflict_rate": 0.0,
+        "conflicts": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "invalid_rate": 0.0,
+        "n_closed": 289,
+        "off_grid": 0,
+        "off_grid_rate": 0.0,
+        "rows": 290,
+        "unclosed": 1
+      },
+      "description": "Long-term hold: 30-day momentum, long or flat.",
+      "eod_hour": 0,
+      "interval": "1d",
+      "latest": {
+        "action_binance": "flat",
+        "action_coinbase": "flat",
+        "consensus": "flat",
+        "momentum_binance": -0.38783898528558625,
+        "momentum_coinbase": -0.38743070212689534,
+        "open_time": "2026-12-06T00:00:00Z"
+      },
+      "lookback_bars": 30,
+      "match_rate": 1.0,
+      "n_aligned": 90,
+      "n_bars_binance": 90,
+      "n_bars_coinbase": 90,
+      "n_decisions": 60,
+      "n_expected_buckets": 90,
+      "n_outside_threshold": 49,
+      "n_return_pairs": 89,
+      "profile": "long_hold",
+      "return_correlation": 0.9534115105783383,
+      "sign_agreement": 1.0,
+      "sign_agreement_ci95": [
+        0.9398260695220669,
+        0.9999999999999999
+      ],
+      "sign_agreement_outside_threshold": 1.0,
+      "sign_agreements": 60,
+      "sign_p_value": 8.67361737988405e-19,
+      "threshold": 0.05,
+      "window_end": "2026-12-06T00:00:00Z",
+      "window_start": "2026-09-08T00:00:00Z"
+    }
+  },
+  "sources": {
+    "binance": "BTCUSDT",
+    "coinbase": "BTC-USD"
+  },
+  "verdicts": {
+    "checks": [
+      {
+        "claim": "unification",
+        "detail": "binance 2160, coinbase 2160",
+        "name": "day_trade closed bars",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "day_trade binance invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "day_trade binance invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "day_trade binance off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "day_trade binance off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "day_trade binance conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "day_trade binance conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "day_trade coinbase invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "day_trade coinbase invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "day_trade coinbase off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "day_trade coinbase off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "day_trade coinbase conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "day_trade coinbase conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "2160 buckets vs minimum 30",
+        "name": "day_trade overlap length",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "2160 buckets vs minimum 30",
+        "name": "day_trade overlap length",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "match rate 1.0000 vs minimum 0.95",
+        "name": "day_trade clock match",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "signal test waits on a matched clock (1.0000)",
+        "name": "day_trade clock match",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "r 0.9997 on 2159 pairs vs minimum 0.80",
+        "name": "day_trade return correlation",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "2136 paired momentum readings vs minimum 30",
+        "name": "day_trade decision count",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "agreement 0.9939 vs minimum 0.70",
+        "name": "day_trade sign agreement",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "one-sided p < 1e-300 vs Bonferroni cutoff 0.016667",
+        "name": "day_trade sign p-value",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "binance 360, coinbase 360",
+        "name": "cfd closed bars",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "cfd binance invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "cfd binance invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "cfd binance off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "cfd binance off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "cfd binance conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "cfd binance conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "cfd coinbase invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "cfd coinbase invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "cfd coinbase off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "cfd coinbase off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "cfd coinbase conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "cfd coinbase conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "360 buckets vs minimum 30",
+        "name": "cfd overlap length",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "360 buckets vs minimum 30",
+        "name": "cfd overlap length",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "match rate 1.0000 vs minimum 0.95",
+        "name": "cfd clock match",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "signal test waits on a matched clock (1.0000)",
+        "name": "cfd clock match",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "r 0.9891 on 359 pairs vs minimum 0.80",
+        "name": "cfd return correlation",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "340 paired momentum readings vs minimum 30",
+        "name": "cfd decision count",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "agreement 1.0000 vs minimum 0.70",
+        "name": "cfd sign agreement",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "one-sided p 4.46e-103 vs Bonferroni cutoff 0.016667",
+        "name": "cfd sign p-value",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "binance 90, coinbase 90",
+        "name": "long_hold closed bars",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "long_hold binance invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "long_hold binance invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "long_hold binance off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "long_hold binance off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "long_hold binance conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "long_hold binance conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "long_hold coinbase invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "invalid rate 0.0000 vs max 0.01",
+        "name": "long_hold coinbase invalid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "long_hold coinbase off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "off-grid rate 0.0000 vs max 0.01",
+        "name": "long_hold coinbase off-grid rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "long_hold coinbase conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "conflict rate 0.0000 vs max 0.01",
+        "name": "long_hold coinbase conflict rate",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "90 buckets vs minimum 30",
+        "name": "long_hold overlap length",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "90 buckets vs minimum 30",
+        "name": "long_hold overlap length",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "match rate 1.0000 vs minimum 0.95",
+        "name": "long_hold clock match",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "signal test waits on a matched clock (1.0000)",
+        "name": "long_hold clock match",
+        "status": "pass"
+      },
+      {
+        "claim": "unification",
+        "detail": "r 0.9534 on 89 pairs vs minimum 0.80",
+        "name": "long_hold return correlation",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "60 paired momentum readings vs minimum 30",
+        "name": "long_hold decision count",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "agreement 1.0000 vs minimum 0.70",
+        "name": "long_hold sign agreement",
+        "status": "pass"
+      },
+      {
+        "claim": "signal_stability",
+        "detail": "one-sided p 8.67e-19 vs Bonferroni cutoff 0.016667",
+        "name": "long_hold sign p-value",
+        "status": "pass"
+      },
+      {
+        "claim": "customization",
+        "detail": "59 consensus dates vs minimum 30",
+        "name": "day-trade vs long-hold sample",
+        "status": "pass"
+      },
+      {
+        "claim": "customization",
+        "detail": "disagreement 0.5932 vs band 0.15 to 0.85",
+        "name": "day-trade vs long-hold disagreement",
+        "status": "pass"
+      }
+    ],
+    "customization": "support",
+    "reasons": [
+      "All pre-registered checks passed."
+    ],
+    "signal_stability": "support",
+    "unification": "support"
+  }
+}

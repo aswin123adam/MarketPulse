@@ -1,0 +1,214 @@
+{
+  "as_of": "2026-12-07T15:22:31Z",
+  "criteria": {
+    "conflict_rate_max": 0.01,
+    "custom_disagreement_max": 0.85,
+    "custom_disagreement_min": 0.15,
+    "decision_days": 60,
+    "family_alpha": 0.05,
+    "invalid_rate_max": 0.01,
+    "match_rate_min": 0.95,
+    "min_custom_dates": 30,
+    "min_decisions": 30,
+    "min_return_pairs": 30,
+    "off_grid_rate_max": 0.01,
+    "protocol_version": 1,
+    "return_correlation_min": 0.8,
+    "sign_agreement_min": 0.7,
+    "sign_p_max": 0.016666666666666666,
+    "sign_tests": 3,
+    "warmup_days": 30
+  },
+  "experiment_id": "MP-001",
+  "files": {
+    "binance_1d": {
+      "name": "binance_1d.json",
+      "sha256": "82536ebcab6081eefdec45527215f8e59b9b57c50d01ce4de926d4d14dd82664"
+    },
+    "binance_1h": {
+      "name": "binance_1h.json",
+      "sha256": "579e258c1e2907e9927640401c6099bd61543dab21697b460b7fe588ecd30f0e"
+    },
+    "binance_6h": {
+      "name": "binance_6h.json",
+      "sha256": "f54506969fe0beee73ff8fecc9827b11cc3355a1372d20b5562e49e8ce9bd6a5"
+    },
+    "coinbase_1d": {
+      "name": "coinbase_1d.json",
+      "sha256": "a5e7bd61029a52adcbb9917c49144d5489ee6b6fc6b526f2d23815ee98b6af48"
+    },
+    "coinbase_1h": {
+      "name": "coinbase_1h.json",
+      "sha256": "d51e3f12abd4c986dd24f402d1ea02651b8b5e6c89bf39d58f127cb00f9f0ec3"
+    },
+    "coinbase_6h": {
+      "name": "coinbase_6h.json",
+      "sha256": "d001353e33f581c9f335a182700266714fe28170942eeae8fd4572026d33e8a6"
+    }
+  },
+  "hypothesis": "Two free public Bitcoin candle feeds, Binance BTC-USDT and Coinbase BTC-USD, can be placed on one bar clock. Their one-bar returns move together. One momentum rule then gives the same sign on both feeds more often than chance, for a day-trade profile, a CFD-style profile, and a long-hold profile. Changing only that profile changes the end-of-day action between day-trade and long-hold on some days, and not on almost every day.",
+  "instrument": "BTC-USD",
+  "profiles": {
+    "cfd": {
+      "allow_short": true,
+      "description": "CFD-style horizon: 5-day momentum, long or short. Not a CFD contract.",
+      "eod_hour": 18,
+      "history_bars": 360,
+      "interval": "6h",
+      "lookback_bars": 20,
+      "threshold": 0.02
+    },
+    "day_trade": {
+      "allow_short": true,
+      "description": "Day trading: 24-hour momentum, long or short.",
+      "eod_hour": 23,
+      "history_bars": 2160,
+      "interval": "1h",
+      "lookback_bars": 24,
+      "threshold": 0.01
+    },
+    "long_hold": {
+      "allow_short": false,
+      "description": "Long-term hold: 30-day momentum, long or flat.",
+      "eod_hour": 0,
+      "history_bars": 90,
+      "interval": "1d",
+      "lookback_bars": 30,
+      "threshold": 0.05
+    }
+  },
+  "requests": [
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 1000,
+      "source": "binance",
+      "status": 200,
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000&endTime=1796656951000"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 1000,
+      "source": "binance",
+      "status": 200,
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000&endTime=1793059199999"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 1000,
+      "source": "binance",
+      "status": 200,
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000&endTime=1789459199999"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 290,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-11-25T13%3A22%3A31Z&end=2026-12-07T15%3A22%3A31Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-11-13T13%3A00%3A00Z&end=2026-11-25T15%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-11-01T12%3A00%3A00Z&end=2026-11-13T14%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-10-20T11%3A00%3A00Z&end=2026-11-01T13%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-10-08T10%3A00%3A00Z&end=2026-10-20T12%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-09-26T09%3A00%3A00Z&end=2026-10-08T11%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-09-14T08%3A00%3A00Z&end=2026-09-26T10%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-09-02T07%3A00%3A00Z&end=2026-09-14T09%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "6h",
+      "n_rows": 1000,
+      "source": "binance",
+      "status": 200,
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=6h&limit=1000&endTime=1796656951000"
+    },
+    {
+      "attempts": 1,
+      "interval": "6h",
+      "n_rows": 290,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=21600&start=2026-09-26T03%3A22%3A31Z&end=2026-12-07T15%3A22%3A31Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "6h",
+      "n_rows": 291,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=21600&start=2026-07-16T00%3A00%3A00Z&end=2026-09-26T12%3A00%3A00Z"
+    },
+    {
+      "attempts": 1,
+      "interval": "1d",
+      "n_rows": 1000,
+      "source": "binance",
+      "status": 200,
+      "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000&endTime=1796656951000"
+    },
+    {
+      "attempts": 1,
+      "interval": "1d",
+      "n_rows": 290,
+      "source": "coinbase",
+      "status": 200,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2026-02-20T15%3A22%3A31Z&end=2026-12-07T15%3A22%3A31Z"
+    }
+  ],
+  "runtime": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "source": "Yahoo Finance screener",
+  "source_url": "https://query1.finance.yahoo.com/v1/finance/screener",
+  "as_of": "2026-12-07T16:18:14Z",
+  "currency": "USD",
+  "rules": {
+    "region": "us",
+    "quote_type": "EQUITY",
+    "min_price": 5.0,
+    "min_average_dollar_volume": 20000000.0,
+    "volume_window": "3-month average share volume times latest price",
+    "exchanges": [
+      "NYSE",
+      "NYSE American",
+      "NasdaqCM",
+      "NasdaqGM",
+      "NasdaqGS"
+    ],
+    "leader": "largest market cap among listings that clear the floor",
+    "underdog": "smallest market cap among listings that clear the floor",
+    "share_classes": "when two listings are within 1% of market cap, keep the heavier dollar volume"
+  },
+  "fields": [
+    {
+      "sector": "Technology",
+      "listings_priced_above_5": 850,
+      "eligible_count": 347,
+      "leader": {
+        "symbol": "AAPL",
+        "name": "Apple Inc.",
+        "exchange": "NasdaqGS",
+        "price": 347.05,
+        "market_cap": 5043393658880.0,
+        "average_share_volume_3m": 43743898.0,
+        "average_dollar_volume_3m": 15181319800.9
+      },
+      "underdog": {
+        "symbol": "VEEA",
+        "name": "Veea Inc.",
+        "exchange": "NasdaqCM",
+        "price": 9.245,
+        "market_cap": 37641156.0,
+        "average_share_volume_3m": 8377625.0,
+        "average_dollar_volume_3m": 77451143.125
+      }
+    },
+    {
+      "sector": "Healthcare",
+      "listings_priced_above_5": 871,
+      "eligible_count": 298,
+      "leader": {
+        "symbol": "LLY",
+        "name": "Eli Lilly and Company",
+        "exchange": "NYSE",
+        "price": 1418.91,
+        "market_cap": 1263887056896.0,
+        "average_share_volume_3m": 2700195.0,
+        "average_dollar_volume_3m": 3831333687.4500003
+      },
+      "underdog": {
+        "symbol": "SLGL",
+        "name": "Sol-Gel Technologies Ltd.",
+        "exchange": "NasdaqCM",
+        "price": 222.0,
+        "market_cap": 783659776.0,
+        "average_share_volume_3m": 98601.0,
+        "average_dollar_volume_3m": 21889422.0
+      }
+    },
+    {
+      "sector": "Financial Services",
+      "listings_priced_above_5": 2601,
+      "eligible_count": 283,
+      "leader": {
+        "symbol": "BRK-B",
+        "name": "Berkshire Hathaway Inc.",
+        "exchange": "NYSE",
+        "price": 576.6352,
+        "market_cap": 1225072574464.0,
+        "average_share_volume_3m": 4785477.0,
+        "average_dollar_volume_3m": 2759474486.9904003
+      },
+      "underdog": {
+        "symbol": "DXYZ",
+        "name": "Destiny Tech100 Inc.",
+        "exchange": "NYSE",
+        "price": 24.9001,
+        "market_cap": 1186672512.0,
+        "average_share_volume_3m": 1036841.0,
+        "average_dollar_volume_3m": 25817444.584099997
+      }
+    },
+    {
+      "sector": "Consumer Cyclical",
+      "listings_priced_above_5": 825,
+      "eligible_count": 222,
+      "leader": {
+        "symbol": "AMZN",
+        "name": "Amazon.com, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 255.86,
+        "market_cap": 2766649425920.0,
+        "average_share_volume_3m": 42580960.0,
+        "average_dollar_volume_3m": 10894764425.6
+      },
+      "underdog": {
+        "symbol": "DIN",
+        "name": "Dine Brands Global, Inc.",
+        "exchange": "NYSE",
+        "price": 37.8,
+        "market_cap": 464752896.0,
+        "average_share_volume_3m": 567322.0,
+        "average_dollar_volume_3m": 21444771.599999998
+      }
+    },
+    {
+      "sector": "Industrials",
+      "listings_priced_above_5": 1367,
+      "eligible_count": 291,
+      "leader": {
+        "symbol": "SPCX",
+        "name": "Space Exploration Technologies Corp.",
+        "exchange": "NasdaqGS",
+        "price": 130.39,
+        "market_cap": 1770834886656.0,
+        "average_share_volume_3m": 99741215.0,
+        "average_dollar_volume_3m": 13005257023.849998
+      },
+      "underdog": {
+        "symbol": "FCEL",
+        "name": "FuelCell Energy, Inc.",
+        "exchange": "NasdaqGM",
+        "price": 9.42,
+        "market_cap": 753168512.0,
+        "average_share_volume_3m": 6356063.0,
+        "average_dollar_volume_3m": 59874113.46
+      }
+    },
+    {
+      "sector": "Consumer Defensive",
+      "listings_priced_above_5": 430,
+      "eligible_count": 83,
+      "leader": {
+        "symbol": "WMT",
+        "name": "Walmart Inc.",
+        "exchange": "NasdaqGS",
+        "price": 126.4272,
+        "market_cap": 1001109979136.0,
+        "average_share_volume_3m": 22680990.0,
+        "average_dollar_volume_3m": 2867494058.928
+      },
+      "underdog": {
+        "symbol": "TPB",
+        "name": "Turning Point Brands, Inc.",
+        "exchange": "NYSE",
+        "price": 53.47,
+        "market_cap": 1063077760.0,
+        "average_share_volume_3m": 452612.0,
+        "average_dollar_volume_3m": 24201163.64
+      }
+    },
+    {
+      "sector": "Energy",
+      "listings_priced_above_5": 391,
+      "eligible_count": 113,
+      "leader": {
+        "symbol": "XOM",
+        "name": "ExxonMobil Holdings Corporation",
+        "exchange": "NYSE",
+        "price": 163.19,
+        "market_cap": 665688342528.0,
+        "average_share_volume_3m": 13724187.0,
+        "average_dollar_volume_3m": 2239650076.5299997
+      },
+      "underdog": {
+        "symbol": "AESI",
+        "name": "Atlas Energy Solutions Inc.",
+        "exchange": "NYSE",
+        "price": 5.915,
+        "market_cap": 740899904.0,
+        "average_share_volume_3m": 4420063.0,
+        "average_dollar_volume_3m": 26144672.645
+      }
+    },
+    {
+      "sector": "Basic Materials",
+      "listings_priced_above_5": 539,
+      "eligible_count": 109,
+      "leader": {
+        "symbol": "LIN",
+        "name": "Linde plc",
+        "exchange": "NasdaqGS",
+        "price": 524.775,
+        "market_cap": 240915693568.0,
+        "average_share_volume_3m": 2152066.0,
+        "average_dollar_volume_3m": 1129350435.1499999
+      },
+      "underdog": {
+        "symbol": "HUN",
+        "name": "Huntsman Corporation",
+        "exchange": "NYSE",
+        "price": 8.99,
+        "market_cap": 1576255744.0,
+        "average_share_volume_3m": 2779728.0,
+        "average_dollar_volume_3m": 24989754.72
+      }
+    },
+    {
+      "sector": "Real Estate",
+      "listings_priced_above_5": 509,
+      "eligible_count": 104,
+      "leader": {
+        "symbol": "WELL",
+        "name": "Welltower Inc.",
+        "exchange": "NYSE",
+        "price": 254.711,
+        "market_cap": 186858504192.0,
+        "average_share_volume_3m": 2868582.0,
+        "average_dollar_volume_3m": 730659389.802
+      },
+      "underdog": {
+        "symbol": "IVR",
+        "name": "Invesco Mortgage Capital Inc.",
+        "exchange": "NYSE",
+        "price": 5.4919,
+        "market_cap": 599186496.0,
+        "average_share_volume_3m": 4421760.0,
+        "average_dollar_volume_3m": 24283863.744000003
+      }
+    },
+    {
+      "sector": "Utilities",
+      "listings_priced_above_5": 284,
+      "eligible_count": 65,
+      "leader": {
+        "symbol": "NEE",
+        "name": "NextEra Energy, Inc.",
+        "exchange": "NYSE",
+        "price": 86.99,
+        "market_cap": 182444654592.0,
+        "average_share_volume_3m": 12187169.0,
+        "average_dollar_volume_3m": 1060161831.31
+      },
+      "underdog": {
+        "symbol": "HE",
+        "name": "Hawaiian Electric Industries, Inc.",
+        "exchange": "NYSE",
+        "price": 7.59,
+        "market_cap": 1311005568.0,
+        "average_share_volume_3m": 3520614.0,
+        "average_dollar_volume_3m": 26721460.259999998
+      }
+    },
+    {
+      "sector": "Communication Services",
+      "listings_priced_above_5": 367,
+      "eligible_count": 78,
+      "leader": {
+        "symbol": "GOOGL",
+        "name": "Alphabet Inc.",
+        "exchange": "NasdaqGS",
+        "price": 289.6878,
+        "market_cap": 3561421799424.0,
+        "average_share_volume_3m": 33581885.0,
+        "average_dollar_volume_3m": 9728262385.503
+      },
+      "underdog": {
+        "symbol": "BMBL",
+        "name": "Bumble Inc.",
+        "exchange": "NasdaqGS",
+        "price": 6.005,
+        "market_cap": 929922304.0,
+        "average_share_volume_3m": 5806201.0,
+        "average_dollar_volume_3m": 34866237.005
+      }
+    }
+  ]
+}

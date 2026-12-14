@@ -1,0 +1,48 @@
+MarketPulse MP-001
+Instrument: BTC-USD
+As of: 2026-12-07T15:22:31Z
+Mode: replay
+Feeds: Binance BTCUSDT, Coinbase BTC-USD
+
+Hypothesis
+Two free public Bitcoin candle feeds, Binance BTC-USDT and Coinbase BTC-USD, can be placed on one bar clock. Their one-bar returns move together. One momentum rule then gives the same sign on both feeds more often than chance, for a day-trade profile, a CFD-style profile, and a long-hold profile. Changing only that profile changes the end-of-day action between day-trade and long-hold on some days, and not on almost every day.
+
+day_trade (1h, lookback 24, threshold 1.0%, short allowed)
+  bars used: binance 2160, coinbase 2160
+  clock match: 100.0% of 2160 buckets
+  one-bar return correlation: 0.9997 on 2159 pairs
+  sign agreement: 99.4% (95% CI 99.0% to 99.6%), one-sided p-value < 1e-300
+  action agreement (descriptive): 99.3%
+  latest consensus: long at 2026-12-07T14:00:00Z (binance long 1.2%, coinbase long 1.2%)
+
+cfd (6h, lookback 20, threshold 2.0%, short allowed)
+  bars used: binance 360, coinbase 360
+  clock match: 100.0% of 360 buckets
+  one-bar return correlation: 0.9891 on 359 pairs
+  sign agreement: 100.0% (95% CI 98.9% to 100.0%), one-sided p-value 4.46e-103
+  action agreement (descriptive): 100.0%
+  latest consensus: short at 2026-12-07T06:00:00Z (binance short -20.7%, coinbase short -20.7%)
+
+long_hold (1d, lookback 30, threshold 5.0%, long or flat only)
+  bars used: binance 90, coinbase 90
+  clock match: 100.0% of 90 buckets
+  one-bar return correlation: 0.9534 on 89 pairs
+  sign agreement: 100.0% (95% CI 94.0% to 100.0%), one-sided p-value 8.67e-19
+  action agreement (descriptive): 100.0%
+  latest consensus: flat at 2026-12-06T00:00:00Z (binance flat -38.8%, coinbase flat -38.7%)
+
+Customization
+  day-trade vs long-hold consensus disagreement: 35/59 dates (59.3%)
+  pre-registered band: 15% to 85%
+  descriptive day_trade_vs_cfd: 42/84 (50.0%)
+  descriptive cfd_vs_long_hold: 43/60 (71.7%)
+
+Verdicts
+  unification: support
+  signal stability: support
+  customization: support
+
+Why
+  - All pre-registered checks passed.
+
+Placeholder momentum reading for experiment MP-001. Not a forecast and not investment advice.
