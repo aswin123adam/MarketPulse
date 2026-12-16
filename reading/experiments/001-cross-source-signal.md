@@ -1,6 +1,6 @@
 # Experiment MP-001
 
-This file is the pre-registered method. The pass rules below were fixed before the live run. `src/marketpulse/spec.py` is the copy the program enforces. Replay stops if a saved fixture does not match that copy.
+This file is the pre-registered method. The pass rules below were fixed before the live run. `code/marketpulse/spec.py` is the copy the program enforces. Replay stops if a saved fixture does not match that copy.
 
 ## Hypothesis
 

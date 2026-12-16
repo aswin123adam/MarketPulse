@@ -9,8 +9,8 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "code"))
 
 from marketpulse.analysis import clock_match, evaluate_profile, judge  # noqa: E402
 from marketpulse.experiment import ProtocolError, run_replay, write_fixture  # noqa: E402

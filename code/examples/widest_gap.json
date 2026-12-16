@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-12-16T21:00:00Z",
+  "seats": [
+    {"sector": "A", "leader": "AL", "underdog": "AU"},
+    {"sector": "B", "leader": "BL", "underdog": "BU"},
+    {"sector": "C", "leader": "CL", "underdog": "CU"},
+    {"sector": "D", "leader": "DL", "underdog": "DU"},
+    {"sector": "E", "leader": "EL", "underdog": "EU"}
+  ],
+  "items": [
+    {"item_id": "al", "received_at": "2026-12-16T21:00:00Z", "text": "profit profit profit profit", "symbols": ["AL"], "relevance": 100, "source": "wire"},
+    {"item_id": "au", "received_at": "2026-12-16T21:00:00Z", "text": "loss loss loss loss", "symbols": ["AU"], "relevance": 100, "source": "wire"},
+    {"item_id": "bl", "received_at": "2026-12-16T21:00:00Z", "text": "profit profit profit profit", "symbols": ["BL"], "relevance": 90, "source": "wire"},
+    {"item_id": "bu", "received_at": "2026-12-16T21:00:00Z", "text": "loss loss loss loss", "symbols": ["BU"], "relevance": 90, "source": "wire"},
+    {"item_id": "cl", "received_at": "2026-12-16T21:00:00Z", "text": "profit profit profit profit", "symbols": ["CL"], "relevance": 85, "source": "wire"},
+    {"item_id": "cu", "received_at": "2026-12-16T21:00:00Z", "text": "loss loss loss loss", "symbols": ["CU"], "relevance": 85, "source": "wire"},
+    {"item_id": "dl", "received_at": "2026-12-16T21:00:00Z", "text": "profit profit profit profit", "symbols": ["DL"], "relevance": 80, "source": "wire"},
+    {"item_id": "du", "received_at": "2026-12-16T21:00:00Z", "text": "loss loss loss loss", "symbols": ["DU"], "relevance": 80, "source": "wire"},
+    {"item_id": "el", "received_at": "2026-12-16T21:00:00Z", "text": "profit profit profit profit", "symbols": ["EL"], "relevance": 75, "source": "wire"},
+    {"item_id": "eu", "received_at": "2026-12-16T21:00:00Z", "text": "loss loss loss loss", "symbols": ["EU"], "relevance": 75, "source": "wire"}
+  ]
+}

@@ -2,7 +2,7 @@
 
 A catalogue of places that can supply global and market news into the MarketPulse sentiment scorer, split into free access and paid access. Written 14 December 2026 so it can be read without the chat that produced it.
 
-This note sits beside the scoring, ranking, day-trade, and evaluation notes in the same folder, and beside the report at `reports/Market sentiment ranking algorithm.md`. Those documents decide how a score becomes a weekly buy, sell, or hold label. This document decides where the text comes from.
+This note sits beside the scoring, ranking, day-trade, and evaluation notes in the same folder, and beside the report at `reading/research/report.md`. Those documents decide how a score becomes a weekly buy, sell, or hold label. This document decides where the text comes from.
 
 Prices and limits were read from the vendor’s own page on 14 December 2026 unless a row names an earlier check date. Plans change. A dollar figure here is a list price on that date, not a quote.
 
@@ -314,8 +314,8 @@ Dated readings used where the live page was not fully re-fetched:
 
 Related MarketPulse notes:
 
-- `research_notes/Market sentiment ranking algorithm/sentiment_scoring.md`
-- `research_notes/Market sentiment ranking algorithm/ranking_decisions.md`
-- `research_notes/Market sentiment ranking algorithm/daytrade_timing.md`
-- `research_notes/Market sentiment ranking algorithm/evidence_evaluation.md`
-- `reports/Market sentiment ranking algorithm.md`
+- `reading/research/Market sentiment ranking algorithm/sentiment_scoring.md`
+- `reading/research/Market sentiment ranking algorithm/ranking_decisions.md`
+- `reading/research/Market sentiment ranking algorithm/daytrade_timing.md`
+- `reading/research/Market sentiment ranking algorithm/evidence_evaluation.md`
+- `reading/research/report.md`
