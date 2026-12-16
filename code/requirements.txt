@@ -1,3 +1,5 @@
 pandas>=2.2
 numpy>=1.26
 pyspark>=3.5,<4
+requests>=2.32
+python-dotenv>=1.0

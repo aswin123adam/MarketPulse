@@ -45,12 +45,13 @@ Each name comes back as `buy`, `sell`, or `hold`, with a score from −1 to +1, 
 | Open and close | `code/sentiment/session.py` |
 | Pandas gold table | `code/sentiment/frames.py` |
 | Spark batch for Databricks | `code/sentiment/spark.py` |
+| Finnhub stories and Twelve Data closes | `code/collection/` |
 
 Read [how the algorithm works](how-the-algorithm-works.md) for the path from a story to a label. Read [how to change it](how-to-change-it.md) before you edit a number.
 
 ## Dependencies
 
-`code/requirements.txt` lists pandas, numpy, and pyspark. Numpy weights the stories. Pandas is the table you see when you run the module, and the table a job would write. Pyspark is the batch shell in `sentiment.spark.score_decision`: it filters the news table to the clock and the seated symbols, then returns a Spark DataFrame of the same columns. On Databricks those three libraries are already on the runtime. Use that PySpark. Do not pip-install another Spark build onto the cluster. A neural model such as FinBERT is still not wired in. You can pass your own word lists. See [how to change it](how-to-change-it.md).
+`code/requirements.txt` lists pandas, numpy, pyspark, requests, and python-dotenv. Requests and python-dotenv are only for collection. Numpy weights the stories. Pandas is the table you see when you run the module, and the table a job would write. Pyspark is the batch shell in `sentiment.spark.score_decision`: it filters the news table to the clock and the seated symbols, then returns a Spark DataFrame of the same columns. On Databricks those three libraries are already on the runtime. Use that PySpark. Do not pip-install another Spark build onto the cluster. A neural model such as FinBERT is still not wired in. You can pass your own word lists. See [how to change it](how-to-change-it.md).
 
 ## Worked file
 

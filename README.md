@@ -43,4 +43,7 @@ python -m pip install -r code/requirements.txt
 $env:PYTHONPATH = "code"
 python -m unittest discover -s tests/sentiment -t . -v
 python -m sentiment code/examples/widest_gap.json
+python -m collection --seats data/universe/seats.json --from 2026-04-07 --to 2026-04-14 --out data/collected/bundle.json --score
 ```
+
+Collection is the Finnhub and Twelve Data intake. It writes the bundle, then the same ranker scores it. Keys stay in `FINNHUB_API_KEY` and `TWELVE_DATA_API_KEY`.

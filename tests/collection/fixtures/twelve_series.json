@@ -1,0 +1,8 @@
+{
+  "meta": {"symbol": "AL", "interval": "1day"},
+  "status": "ok",
+  "values": [
+    {"datetime": "2026-04-14 20:00:00", "close": "100.5"},
+    {"datetime": "2026-04-07 20:00:00", "close": "90"}
+  ]
+}

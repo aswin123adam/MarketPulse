@@ -1,0 +1,20 @@
+[
+  {
+    "datetime": 1776182400,
+    "headline": "profit profit profit profit",
+    "id": 101,
+    "related": "AL",
+    "source": "Example Wire",
+    "summary": "profit",
+    "url": "https://example.test/al"
+  },
+  {
+    "datetime": 1776178800,
+    "headline": "loss loss loss loss",
+    "id": 102,
+    "related": "AU,AL",
+    "source": "Example Blog",
+    "summary": "",
+    "url": "https://example.test/both"
+  }
+]

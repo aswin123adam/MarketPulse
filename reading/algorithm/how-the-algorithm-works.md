@@ -115,8 +115,8 @@ The action is `withhold` on every clock. That covers the cash open and the close
 
 Refusal counts use a second set of codes: `blank_id`, `naive_time`, `date_only`, `empty_text`, `bad_relevance`, `ambiguous_symbol`, `social_not_in_fundamental_score`, `unknown_source`, `low_relevance`, `duplicate_id`, `duplicate_story`.
 
-## What this does not do
+## Where the bundle comes from
 
-It does not fetch news. You hand it a bundle that you already trust: receipt time, one symbol, relevance, and source. The provider note in `reading/research/Market sentiment ranking algorithm/news_providers.md` is the catalogue of where that bundle can come from.
+`code/collection` writes that bundle. Finnhub company news is stored as `republisher` text with the feed's own clock, because this path is an aggregator and not a licensed wire. Twelve Data closes, requested in UTC, are the price series. The ranker still does not call either API. It reads the bundle collection writes. Vendor sentiment fields are not the label. The provider note in `reading/research/Market sentiment ranking algorithm/news_providers.md` is the catalogue of where a wider tape can come from.
 
 It does not claim a return. The same research folder is why hold is the default and why the session does not emit an open or a close.
